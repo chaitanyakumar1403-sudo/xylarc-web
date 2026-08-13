@@ -1,0 +1,297 @@
+'use client';
+
+import { useState } from 'react';
+import { Container } from '@/components/ui/Container';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { GlassPanel } from '@/components/ui/GlassPanel';
+import { PrimaryButton } from '@/components/ui/Button';
+import { brandConfig } from '@/content/brand';
+import styles from './contact.module.css';
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    companyType: 'Enterprise',
+    projectType: 'Workflow Automation',
+    scale: '1,000 - 10,000 requests/mo',
+    message: '',
+    honeypot: '',
+  });
+
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+        setErrorMessage(data.message || 'Failed to submit form.');
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage('Network error occurred. Please try again.');
+    }
+  };
+
+  return (
+    <main className="page-wrapper">
+      <div className="bg-illumination" />
+
+      <Container>
+        {/* Header */}
+        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-12)' }}>
+          <SectionHeading
+            eyebrow="Initiate Conversation"
+            title="Book an Engineering Consultation"
+            subtitle="Discuss your operational bottleneck, SaaS integration, or healthcare automation requirements directly with Xylarc engineers."
+          />
+        </div>
+
+        <div className="grid-12">
+          {/* Form Column */}
+          <div className="col-span-8">
+            <GlassPanel style={{ padding: 'var(--space-8)' }}>
+              {status === 'success' ? (
+                <div className={styles.successBox}>
+                  <div className={styles.successIcon}>
+                    ✓
+                  </div>
+                  <h3 style={{ fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>Consultation Request Received</h3>
+                  <p style={{ color: 'var(--text-1)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)', maxWidth: '480px', marginInline: 'auto' }}>
+                    Thank you. A Xylarc AI systems engineer will review your project requirements and contact you within 24 business hours.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+                  {/* Honeypot anti-spam field */}
+                  <input
+                    type="text"
+                    name="honeypot"
+                    value={formData.honeypot}
+                    onChange={handleChange}
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+
+                  {/* Row 1: Name & Email */}
+                  <div className={styles.formGrid2}>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="name" className={styles.label}>
+                        Full Name *
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="John Doe"
+                        className={styles.input}
+                      />
+                    </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="email" className={styles.label}>
+                        Business Email *
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="john@company.com"
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Company & Phone */}
+                  <div className={styles.formGrid2}>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="company" className={styles.label}>
+                        Company / Organization
+                      </label>
+                      <input
+                        id="company"
+                        type="text"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        placeholder="Acme Corp"
+                        className={styles.input}
+                      />
+                    </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="phone" className={styles.label}>
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="+91 94933 86498"
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Select Options */}
+                  <div className={styles.formGrid3}>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="companyType" className={styles.label}>
+                        Company Type
+                      </label>
+                      <select
+                        id="companyType"
+                        name="companyType"
+                        value={formData.companyType}
+                        onChange={handleChange}
+                        className={styles.select}
+                      >
+                        <option value="Hospital / Healthcare">Hospital / Healthcare</option>
+                        <option value="Enterprise">Enterprise</option>
+                        <option value="SaaS Startup">SaaS Startup</option>
+                        <option value="Diagnostic Network">Diagnostic Network</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="projectType" className={styles.label}>
+                        Project Interest
+                      </label>
+                      <select
+                        id="projectType"
+                        name="projectType"
+                        value={formData.projectType}
+                        onChange={handleChange}
+                        className={styles.select}
+                      >
+                        <option value="CallMedex Platform">CallMedex Platform</option>
+                        <option value="Kriya AI WhatsApp OS">Kriya AI WhatsApp OS</option>
+                        <option value="AI Agent Development">AI Agent Development</option>
+                        <option value="Workflow Automation">Workflow Automation</option>
+                        <option value="Custom Engineering">Custom Engineering</option>
+                      </select>
+                    </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="scale" className={styles.label}>
+                        Expected Scale
+                      </label>
+                      <select
+                        id="scale"
+                        name="scale"
+                        value={formData.scale}
+                        onChange={handleChange}
+                        className={styles.select}
+                      >
+                        <option value="under-1000-req-mo">&lt; 1,000 req/mo</option>
+                        <option value="1,000 - 10,000 req/mo">1,000 - 10,000 req/mo</option>
+                        <option value="10,000 - 100,000 req/mo">10,000 - 100,000 req/mo</option>
+                        <option value="100,000+ req/mo">100,000+ req/mo</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Message */}
+                  <div className={styles.formGroup}>
+                    <label htmlFor="message" className={styles.label}>
+                      Project & Automation Requirement *
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Describe your current operational workflow, system bottlenecks, or technical goals..."
+                      className={styles.textarea}
+                    />
+                  </div>
+
+                  {/* Error display */}
+                  {status === 'error' && (
+                    <div style={{ padding: 'var(--space-4)', borderRadius: 'var(--radius-md)', background: 'rgba(255, 100, 119, 0.1)', border: '1px solid rgba(255, 100, 119, 0.3)', color: 'var(--danger)', fontSize: 'var(--text-xs)' }}>
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  {/* Submit Button */}
+                  <PrimaryButton
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    size="lg"
+                    style={{ width: '100%', justifyContent: 'center' }}
+                  >
+                    {status === 'submitting' ? 'Submitting Request...' : 'Submit Consultation Request'}
+                  </PrimaryButton>
+                </form>
+              )}
+            </GlassPanel>
+          </div>
+
+          {/* Contact Details Column */}
+          <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+            <GlassPanel style={{ padding: 'var(--space-6)' }}>
+              <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-4)' }}>Direct Contact Channels</h3>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                <div className={styles.infoCard}>
+                  <div className={styles.infoLabel}>Corporate HQ:</div>
+                  <div className={styles.infoVal}>{brandConfig.contact.address}</div>
+                </div>
+
+                <div className={styles.infoCard}>
+                  <div className={styles.infoLabel}>Phone:</div>
+                  <div className={styles.infoVal} style={{ color: 'var(--blue-1)' }}>{brandConfig.contact.phone}</div>
+                </div>
+
+                <div className={styles.infoCard}>
+                  <div className={styles.infoLabel}>Email:</div>
+                  <div className={styles.infoVal} style={{ color: 'var(--blue-1)' }}>{brandConfig.contact.email}</div>
+                </div>
+              </div>
+            </GlassPanel>
+
+            <GlassPanel style={{ padding: 'var(--space-6)' }}>
+              <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>Technical Confidentiality</h3>
+              <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', lineHeight: 'var(--leading-relaxed)' }}>
+                All technical disclosures and process discussions are treated under strict confidentiality. We do not share project specifications with third parties.
+              </p>
+            </GlassPanel>
+          </div>
+        </div>
+      </Container>
+    </main>
+  );
+}

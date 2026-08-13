@@ -1,0 +1,58 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallbackOrb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 140, 255, 0.3), rgba(22, 140, 255, 0.05));
+  box-shadow: 0 0 60px rgba(22, 140, 255, 0.15);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.fallbackRing {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(22, 140, 255, 0.15);
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+}
+
+.fallbackRing2 {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(85, 220, 255, 0.08);
+  border-radius: 50%;
+  animation: spin 30s linear infinite reverse;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fallbackOrb,
+  .fallbackRing,
+  .fallbackRing2 {
+    animation: none;
+  }
+}

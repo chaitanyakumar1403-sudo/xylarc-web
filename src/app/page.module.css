@@ -1,0 +1,543 @@
+/* ═══════════════════════════════════════════════════════════
+   Homepage Styles — XYLARC AI
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 1. HERO ── */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-16);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-6);
+}
+
+.heroTitle {
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  max-width: 800px;
+}
+
+.heroSub {
+  font-size: 1.125rem;
+  color: var(--text-1);
+  max-width: 620px;
+  line-height: 1.65;
+}
+
+.heroBadges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-2);
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.badgeDot {
+  color: var(--blue-1);
+  font-size: var(--text-sm);
+}
+
+.heroCtas {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.heroVisual {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: rgba(13, 17, 24, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ── 2. CREDIBILITY ── */
+.credibility {
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+
+.credGrid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.credItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.credDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-0);
+  opacity: 0.7;
+}
+
+/* ── 3. WHAT WE BUILD ── */
+.whatWeBuild {
+  background: var(--bg-0);
+}
+
+.buildGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.buildCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.buildCard h3 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.buildCard p {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+.buildIcon {
+  font-size: var(--text-3xl);
+  color: var(--blue-1);
+  line-height: 1;
+}
+
+/* ── 4. PRODUCTS ── */
+.products {
+  background: var(--bg-1);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+}
+
+.productCardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.productAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.8;
+}
+
+.productName {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.productTagline {
+  font-size: var(--text-base);
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.productDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+.productDiffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.productDiff {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  letter-spacing: var(--tracking-wide);
+}
+
+.productCta {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--blue-1);
+  margin-top: var(--space-2);
+}
+
+/* ── 5. SERVICES ── */
+.servicesSection {
+  background: var(--bg-0);
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.serviceTitle {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.serviceDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+.serviceMechanisms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.serviceMech {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.seeAll {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-10);
+}
+
+/* ── 6. ENGINEERING METHOD ── */
+.method {
+  background: var(--bg-1);
+}
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.methodStep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.methodStep:hover {
+  border-color: var(--blue-0);
+}
+
+.methodNum {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--blue-1);
+  letter-spacing: var(--tracking-widest);
+}
+
+.methodTitle {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.methodDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── 7. TECHNOLOGY ── */
+.techSection {
+  background: var(--bg-0);
+}
+
+.techStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.techLayer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.techLayer:hover {
+  border-color: var(--line-strong);
+}
+
+.techLayerLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-0);
+}
+
+.techLayerNum {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--blue-1);
+  letter-spacing: var(--tracking-widest);
+}
+
+.techItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.techItem {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.techConnector {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  z-index: 1;
+}
+
+/* ── 8. SECURITY ── */
+.secSection {
+  background: var(--bg-1);
+}
+
+.secGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.secCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.secTitle {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.secDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── 9. INDUSTRIES ── */
+.industrySection {
+  background: var(--bg-0);
+}
+
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.industryCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.industryCard h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.industryDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+.industryEvidence {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  padding: 2px 6px;
+  border: 1px solid rgba(84, 213, 154, 0.3);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+/* ── 10. WHY XYLARC ── */
+.whySection {
+  background: var(--bg-1);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.whyCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-top: 2px solid var(--blue-0);
+}
+
+.whyTitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  color: var(--blue-1);
+}
+
+.whyDesc {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  line-height: var(--leading-relaxed);
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 1024px) {
+  .buildGrid,
+  .serviceGrid,
+  .methodGrid,
+  .secGrid,
+  .industryGrid,
+  .whyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .heroSub {
+    font-size: var(--text-base);
+  }
+
+  .buildGrid,
+  .productGrid,
+  .serviceGrid,
+  .methodGrid,
+  .secGrid,
+  .industryGrid,
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .credGrid {
+    gap: var(--space-4);
+    justify-content: flex-start;
+  }
+}

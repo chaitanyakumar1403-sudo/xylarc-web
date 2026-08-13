@@ -1,0 +1,118 @@
+.heroVisual {
+  position: relative;
+  height: 400px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .heroVisual {
+    height: 300px;
+  }
+}
+
+.heroTagRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  margin-bottom: var(--space-4);
+}
+
+.heroTagline {
+  font-size: var(--text-xl);
+  color: var(--text-0);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
+
+.heroDesc {
+  color: var(--text-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+  max-width: 650px;
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.probCard {
+  padding: var(--space-8);
+  border-color: rgba(255, 100, 119, 0.25);
+  background: rgba(40, 10, 15, 0.4);
+}
+
+.solCard {
+  padding: var(--space-8);
+  border-color: rgba(22, 140, 255, 0.25);
+  background: rgba(10, 20, 35, 0.4);
+}
+
+.cardHeader {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-0);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dotRed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.dotBlue {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-1);
+}
+
+.cardText {
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.protocolGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .protocolGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.protoBox {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--blue-2);
+  text-align: center;
+}

@@ -1,0 +1,100 @@
+.productCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--space-8);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.productTitle {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  color: var(--text-0);
+  margin-bottom: var(--space-3);
+}
+
+.productDesc {
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.capSection {
+  margin-bottom: var(--space-8);
+}
+
+.capHeading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-3);
+}
+
+.capList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.capItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-1);
+}
+
+.capDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-1);
+}
+
+.ctaRow {
+  display: flex;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .ctaRow {
+    flex-direction: column;
+  }
+}
+
+.customCard {
+  max-width: 800px;
+  margin-inline: auto;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.customTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-0);
+  margin-bottom: var(--space-3);
+}
+
+.customDesc {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-6);
+  max-width: 600px;
+  margin-inline: auto;
+}
