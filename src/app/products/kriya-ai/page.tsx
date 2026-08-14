@@ -7,6 +7,7 @@ import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
 import { SceneWrapper } from '@/components/3d/SceneWrapper';
 import { SecurityShield } from '@/components/3d/SecurityShield';
 import { kriyaAiData } from '@/content/products';
+import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 import styles from '../callmedex/callmedex.module.css';
 
@@ -135,6 +136,37 @@ export default function KriyaAiPage() {
                 <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-2)', lineHeight: 'var(--leading-relaxed)' }}>{qual.description}</p>
               </GlassPanel>
             ))}
+          </div>
+        </div>
+
+        {/* Kriya AI Product Contact & Demonstration Inquiries */}
+        <div className={styles.kriyaContactModule}>
+          <div className={styles.contactGrid}>
+            <div>
+              <div className={styles.contactLabel}>{companyContacts.products.kriyaAI.label}</div>
+              <a
+                href={companyContacts.products.kriyaAI.emailHref}
+                className={`${styles.contactEmailLink} ${styles.kriyaEmailLink}`}
+                aria-label="Email Kriya AI team"
+              >
+                <span>✉</span> {companyContacts.products.kriyaAI.email}
+              </a>
+              <p className={styles.contactDesc}>
+                {companyContacts.products.kriyaAI.description}
+              </p>
+            </div>
+            <div className={styles.contactActions}>
+              <a href={companyContacts.products.kriyaAI.emailHref}>
+                <PrimaryButton style={{ width: '100%', justifyContent: 'center' }}>
+                  Email Kriya AI Team
+                </PrimaryButton>
+              </a>
+              <Link href="/contact">
+                <SecondaryButton style={{ width: '100%', justifyContent: 'center' }}>
+                  Book Demonstration
+                </SecondaryButton>
+              </Link>
+            </div>
           </div>
         </div>
 

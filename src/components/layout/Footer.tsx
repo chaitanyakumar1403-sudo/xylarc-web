@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { brand, contact, footerNav, cta } from '@/content/brand';
+import { brand, companyContacts, footerNav, cta } from '@/content/brand';
 import { Button } from '@/components/ui/Button';
 import styles from './Footer.module.css';
 
@@ -18,8 +18,8 @@ export function Footer() {
               <Button href={cta.primary.href} size="lg">
                 {cta.primary.label}
               </Button>
-              <a href={contact.phoneHref} className={styles.ctaPhone}>
-                {contact.phone}
+              <a href={companyContacts.company.phoneHref} className={styles.ctaPhone}>
+                {companyContacts.company.phone}
               </a>
             </div>
           </div>
@@ -35,7 +35,7 @@ export function Footer() {
               <span className={styles.logoName}>{brand.name}</span>
             </Link>
             <p className={styles.tagline}>{brand.tagline}</p>
-            <p className={styles.location}>{contact.location}</p>
+            <p className={styles.location}>{companyContacts.company.location}</p>
           </div>
 
           {/* Navigation */}
@@ -70,14 +70,30 @@ export function Footer() {
           <div className={styles.col}>
             <h3 className={styles.colTitle}>Contact</h3>
             <ul className={styles.colLinks}>
-              <li>
-                <a href={contact.phoneHref} className={styles.colLink}>
-                  {contact.phone}
+              <li className={styles.contactItem}>
+                <span className={styles.contactItemLabel}>Direct Phone</span>
+                <a href={companyContacts.company.phoneHref} className={styles.colLink}>
+                  {companyContacts.company.phone}
                 </a>
               </li>
-              <li>
-                <a href={contact.emailHref} className={styles.colLink}>
-                  {contact.email}
+              <li className={styles.contactItem}>
+                <span className={styles.contactItemLabel}>CallMedex</span>
+                <a
+                  href={companyContacts.products.callmedex.emailHref}
+                  className={`${styles.colLink} ${styles.emailLink}`}
+                  aria-label="Email CallMedex team"
+                >
+                  {companyContacts.products.callmedex.email}
+                </a>
+              </li>
+              <li className={styles.contactItem}>
+                <span className={styles.contactItemLabel}>Kriya AI</span>
+                <a
+                  href={companyContacts.products.kriyaAI.emailHref}
+                  className={`${styles.colLink} ${styles.emailLink}`}
+                  aria-label="Email Kriya AI team"
+                >
+                  {companyContacts.products.kriyaAI.email}
                 </a>
               </li>
             </ul>

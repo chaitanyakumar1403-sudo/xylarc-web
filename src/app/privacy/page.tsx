@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
-import { brandConfig } from '@/content/brand';
+import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -51,8 +51,10 @@ export default function PrivacyPage() {
               For privacy requests, data deletion inquiries, or regulatory questions, contact us at:
             </p>
             <div style={{ marginTop: 'var(--space-2)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--blue-1)' }}>
-              {brandConfig.contact.email} | {brandConfig.contact.phone} <br />
-              {brandConfig.contact.address}
+              <a href={companyContacts.company.phoneHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>{companyContacts.company.phone}</a> | {companyContacts.company.address} <br />
+              <span style={{ color: 'var(--text-3)' }}>Product Inquiries:</span>{' '}
+              <a href={companyContacts.products.callmedex.emailHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>{companyContacts.products.callmedex.email}</a> &bull;{' '}
+              <a href={companyContacts.products.kriyaAI.emailHref} style={{ color: 'var(--cyan)', textDecoration: 'none' }}>{companyContacts.products.kriyaAI.email}</a>
             </div>
           </section>
         </GlassPanel>

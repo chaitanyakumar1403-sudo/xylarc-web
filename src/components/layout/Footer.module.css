@@ -117,6 +117,32 @@
   color: var(--text-0);
 }
 
+.emailLink {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--blue-1);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.emailLink:hover {
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(85, 220, 255, 0.4);
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contactItemLabel {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
 /* ── Bottom ── */
 .bottom {
   display: flex;

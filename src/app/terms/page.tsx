@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
-import { brandConfig } from '@/content/brand';
+import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -51,7 +51,7 @@ export default function TermsPage() {
               These terms are governed by the laws of India, with jurisdiction in Visakhapatnam, Andhra Pradesh.
             </p>
             <div style={{ marginTop: 'var(--space-2)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-2)' }}>
-              {brandConfig.contact.email} | Visakhapatnam, AP, India
+              {companyContacts.company.phone} | {companyContacts.company.location}
             </div>
           </section>
         </GlassPanel>

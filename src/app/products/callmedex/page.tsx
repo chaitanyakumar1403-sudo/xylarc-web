@@ -7,6 +7,7 @@ import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
 import { SceneWrapper } from '@/components/3d/SceneWrapper';
 import { ProductOrbit } from '@/components/3d/ProductOrbit';
 import { callMedexData } from '@/content/products';
+import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 import styles from './callmedex.module.css';
 
@@ -147,6 +148,37 @@ export default function CallMedexPage() {
             </div>
           </div>
         </GlassPanel>
+
+        {/* CallMedex Product Contact & Architecture Inquiries */}
+        <div className={styles.contactModule}>
+          <div className={styles.contactGrid}>
+            <div>
+              <div className={styles.contactLabel}>{companyContacts.products.callmedex.label}</div>
+              <a
+                href={companyContacts.products.callmedex.emailHref}
+                className={styles.contactEmailLink}
+                aria-label="Email CallMedex team"
+              >
+                <span>✉</span> {companyContacts.products.callmedex.email}
+              </a>
+              <p className={styles.contactDesc}>
+                {companyContacts.products.callmedex.description}
+              </p>
+            </div>
+            <div className={styles.contactActions}>
+              <a href={companyContacts.products.callmedex.emailHref}>
+                <PrimaryButton style={{ width: '100%', justifyContent: 'center' }}>
+                  Email CallMedex Team
+                </PrimaryButton>
+              </a>
+              <Link href="/contact">
+                <SecondaryButton style={{ width: '100%', justifyContent: 'center' }}>
+                  Request Solution Brief
+                </SecondaryButton>
+              </Link>
+            </div>
+          </div>
+        </div>
 
         {/* CTA */}
         <div style={{ textAlign: 'center', maxWidth: '650px', marginInline: 'auto' }}>

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { companyContacts } from '@/content/brand';
 
 export async function POST(request: Request) {
   try {
@@ -28,7 +29,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const recipientEmail = process.env.CONTACT_NOTIFICATION_EMAIL || 'xylarcai@gmail.com';
+    // Intelligent product routing based on inquiry project type
+    let defaultRecipient: string = companyContacts.products.callmedex.email;
+    if (projectType && typeof projectType === 'string') {
+      const lower = projectType.toLowerCase();
+      if (lower.includes('kriya') || lower.includes('whatsapp')) {
+        defaultRecipient = companyContacts.products.kriyaAI.email;
+      } else if (lower.includes('callmedex') || lower.includes('health')) {
+        defaultRecipient = companyContacts.products.callmedex.email;
+      }
+    }
+
+    const recipientEmail = process.env.CONTACT_NOTIFICATION_EMAIL || defaultRecipient;
     const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     // Console logging

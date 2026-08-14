@@ -116,3 +116,131 @@
   color: var(--blue-2);
   text-align: center;
 }
+
+/* ── Product Contact Modules ── */
+.contactModule {
+  padding: var(--space-8);
+  margin-bottom: var(--space-20);
+  border: 1px solid rgba(22, 140, 255, 0.25);
+  background: linear-gradient(180deg, rgba(16, 26, 42, 0.6) 0%, rgba(10, 16, 26, 0.8) 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.contactModule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-0), var(--cyan), transparent);
+}
+
+.kriyaContactModule {
+  padding: var(--space-8);
+  margin-bottom: var(--space-20);
+  border: 1px solid rgba(84, 213, 154, 0.25);
+  background: linear-gradient(180deg, rgba(10, 32, 24, 0.6) 0%, rgba(8, 20, 16, 0.8) 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.kriyaContactModule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--success), var(--cyan), transparent);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.contactLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.contactEmailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: clamp(var(--text-lg), 2.5vw, var(--text-2xl));
+  font-weight: 600;
+  color: var(--blue-1);
+  text-decoration: none;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  transition: all var(--trans-fast);
+  margin-bottom: var(--space-2);
+}
+
+.contactEmailLink:hover {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(85, 220, 255, 0.4);
+}
+
+.contactEmailLink:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.kriyaEmailLink {
+  color: var(--cyan);
+}
+
+.kriyaEmailLink:hover {
+  color: var(--success);
+  text-shadow: 0 0 12px rgba(84, 213, 154, 0.4);
+}
+
+.kriyaEmailLink:focus-visible {
+  outline: 2px solid var(--success);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.contactDesc {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  max-width: 580px;
+}
+
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 220px;
+}
+
+@media (max-width: 768px) {
+  .contactActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 100%;
+  }
+}

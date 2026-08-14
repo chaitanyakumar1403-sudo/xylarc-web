@@ -89,9 +89,56 @@
 .infoLabel {
   color: var(--text-3);
   margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
 }
 
 .infoVal {
   color: var(--text-0);
   font-weight: 600;
+}
+
+.productContactCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productEmailLink {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--blue-1);
+  text-decoration: none;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  transition: all var(--trans-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.productEmailLink:hover {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(85, 220, 255, 0.4);
+}
+
+.productEmailLink:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.phoneLink {
+  color: var(--blue-1);
+  text-decoration: none;
+  transition: color var(--trans-fast);
+}
+
+.phoneLink:hover {
+  color: var(--cyan);
 }

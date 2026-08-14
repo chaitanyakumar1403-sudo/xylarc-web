@@ -5,6 +5,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
 import { productsData } from '@/content/products';
+import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 import styles from './products.module.css';
 
@@ -62,6 +63,18 @@ export default function ProductsPage() {
                       </div>
                     ))}
                   </div>
+                </div>
+
+                {/* Direct Contact Channel */}
+                <div style={{ marginTop: 'var(--space-4)', paddingTop: 'var(--space-4)', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>Direct Channel:</span>
+                  <a
+                    href={product.id === 'callmedex' ? companyContacts.products.callmedex.emailHref : companyContacts.products.kriyaAI.emailHref}
+                    style={{ fontSize: 'var(--text-xs)', color: 'var(--blue-1)', fontFamily: 'var(--font-mono)', textDecoration: 'none', fontWeight: 600, wordBreak: 'break-all' }}
+                    aria-label={`Email ${product.name} team directly`}
+                  >
+                    ✉ {product.id === 'callmedex' ? companyContacts.products.callmedex.email : companyContacts.products.kriyaAI.email}
+                  </a>
                 </div>
               </div>
 

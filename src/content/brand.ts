@@ -15,14 +15,46 @@ export const brand = {
     'Xylarc AI engineers intelligent systems, SaaS platforms, and automation solutions that connect workflows, integrate business systems, and turn complex operations into scalable technology.',
 } as const;
 
+export const companyContacts = {
+  company: {
+    name: 'Xylarc AI',
+    phone: '+91 94933 86498',
+    phoneHref: 'tel:+919493386498',
+    location: 'Visakhapatnam, Andhra Pradesh, India',
+    locationShort: 'Vizag, India',
+    address: 'Visakhapatnam, Andhra Pradesh, India',
+    consultationHref: '/contact',
+  },
+  products: {
+    callmedex: {
+      id: 'callmedex',
+      name: 'CallMedex',
+      label: 'CallMedex Inquiries',
+      email: 'callmedex@xylarcai.com',
+      emailHref: 'mailto:callmedex@xylarcai.com',
+      description: 'Healthcare platform inquiries, deployment specifications, and clinical workflow architecture discussions.',
+      cta: 'Contact CallMedex',
+    },
+    kriyaAI: {
+      id: 'kriya-ai',
+      name: 'Kriya AI',
+      label: 'Kriya AI Inquiries',
+      email: 'kriyaai@xylarcai.com',
+      emailHref: 'mailto:kriyaai@xylarcai.com',
+      description: 'Hospital WhatsApp operating system demonstrations, zero-LLM safety reviews, and deployment inquiries.',
+      cta: 'Contact Kriya AI',
+    },
+  },
+} as const;
+
 export const contact = {
-  phone: '+91 94933 86498',
-  phoneHref: 'tel:+919493386498',
-  email: 'xylarcai@gmail.com',
-  emailHref: 'mailto:xylarcai@gmail.com',
-  location: 'Visakhapatnam, Andhra Pradesh, India',
-  locationShort: 'Vizag, India',
-  address: 'Visakhapatnam, Andhra Pradesh, India',
+  phone: companyContacts.company.phone,
+  phoneHref: companyContacts.company.phoneHref,
+  location: companyContacts.company.location,
+  locationShort: companyContacts.company.locationShort,
+  address: companyContacts.company.address,
+  consultationHref: companyContacts.company.consultationHref,
+  products: companyContacts.products,
 } as const;
 
 export const seo = {

@@ -5,7 +5,7 @@
  */
 
 import type { Metadata } from 'next';
-import { seo, brand } from '@/content/brand';
+import { seo, brand, companyContacts } from '@/content/brand';
 
 interface PageMetadata {
   title: string;
@@ -53,12 +53,25 @@ export function generateOrganizationSchema() {
     name: brand.nameSentence,
     description: brand.description,
     url: seo.siteUrl,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+919493386498',
-      email: 'xylarcai@gmail.com',
-      contactType: 'sales',
-    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: companyContacts.company.phone,
+        contactType: 'customer support',
+      },
+      {
+        '@type': 'ContactPoint',
+        email: companyContacts.products.callmedex.email,
+        contactType: 'sales',
+        productSupported: companyContacts.products.callmedex.name,
+      },
+      {
+        '@type': 'ContactPoint',
+        email: companyContacts.products.kriyaAI.email,
+        contactType: 'sales',
+        productSupported: companyContacts.products.kriyaAI.name,
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Visakhapatnam',

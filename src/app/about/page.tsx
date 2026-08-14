@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 import { PrimaryButton } from '@/components/ui/Button';
-import { brandConfig } from '@/content/brand';
+import { brandConfig, companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -93,9 +93,25 @@ export default function AboutPage() {
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-1)' }}>
-                <div><span style={{ color: 'var(--text-3)' }}>Address:</span> {brandConfig.contact.address}</div>
-                <div><span style={{ color: 'var(--text-3)' }}>Phone:</span> {brandConfig.contact.phone}</div>
-                <div><span style={{ color: 'var(--text-3)' }}>Email:</span> {brandConfig.contact.email}</div>
+                <div><span style={{ color: 'var(--text-3)' }}>Address:</span> {companyContacts.company.address}</div>
+                <div>
+                  <span style={{ color: 'var(--text-3)' }}>Phone:</span>{' '}
+                  <a href={companyContacts.company.phoneHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>
+                    {companyContacts.company.phone}
+                  </a>
+                </div>
+                <div>
+                  <span style={{ color: 'var(--text-3)' }}>CallMedex:</span>{' '}
+                  <a href={companyContacts.products.callmedex.emailHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>
+                    {companyContacts.products.callmedex.email}
+                  </a>
+                </div>
+                <div>
+                  <span style={{ color: 'var(--text-3)' }}>Kriya AI:</span>{' '}
+                  <a href={companyContacts.products.kriyaAI.emailHref} style={{ color: 'var(--cyan)', textDecoration: 'none' }}>
+                    {companyContacts.products.kriyaAI.email}
+                  </a>
+                </div>
               </div>
             </div>
 

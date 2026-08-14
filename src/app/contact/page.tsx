@@ -5,7 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 import { PrimaryButton } from '@/components/ui/Button';
-import { brandConfig } from '@/content/brand';
+import { companyContacts } from '@/content/brand';
 import styles from './contact.module.css';
 
 export default function ContactPage() {
@@ -265,20 +265,47 @@ export default function ContactPage() {
             <GlassPanel style={{ padding: 'var(--space-6)' }}>
               <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-4)' }}>Direct Contact Channels</h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
                 <div className={styles.infoCard}>
-                  <div className={styles.infoLabel}>Corporate HQ:</div>
-                  <div className={styles.infoVal}>{brandConfig.contact.address}</div>
+                  <div className={styles.infoLabel}>Corporate HQ</div>
+                  <div className={styles.infoVal}>{companyContacts.company.address}</div>
                 </div>
 
                 <div className={styles.infoCard}>
-                  <div className={styles.infoLabel}>Phone:</div>
-                  <div className={styles.infoVal} style={{ color: 'var(--blue-1)' }}>{brandConfig.contact.phone}</div>
+                  <div className={styles.infoLabel}>Direct Phone</div>
+                  <div className={styles.infoVal}>
+                    <a href={companyContacts.company.phoneHref} className={styles.phoneLink}>
+                      {companyContacts.company.phone}
+                    </a>
+                  </div>
                 </div>
 
-                <div className={styles.infoCard}>
-                  <div className={styles.infoLabel}>Email:</div>
-                  <div className={styles.infoVal} style={{ color: 'var(--blue-1)' }}>{brandConfig.contact.email}</div>
+                <div className={styles.productContactCard}>
+                  <div className={styles.infoLabel}>{companyContacts.products.callmedex.label}</div>
+                  <a
+                    href={companyContacts.products.callmedex.emailHref}
+                    className={styles.productEmailLink}
+                    aria-label="Email CallMedex team"
+                  >
+                    <span>✉</span> {companyContacts.products.callmedex.email}
+                  </a>
+                  <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
+                    Healthcare platform & diagnostic workflows
+                  </p>
+                </div>
+
+                <div className={styles.productContactCard}>
+                  <div className={styles.infoLabel}>{companyContacts.products.kriyaAI.label}</div>
+                  <a
+                    href={companyContacts.products.kriyaAI.emailHref}
+                    className={styles.productEmailLink}
+                    aria-label="Email Kriya AI team"
+                  >
+                    <span>✉</span> {companyContacts.products.kriyaAI.email}
+                  </a>
+                  <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
+                    Hospital WhatsApp automation & clinical safety
+                  </p>
                 </div>
               </div>
             </GlassPanel>
