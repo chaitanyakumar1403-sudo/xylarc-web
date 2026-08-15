@@ -20,7 +20,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'patient_chat',
     name: 'Patient WhatsApp',
     category: 'Conversational Front-End',
-    position: [-2.4, 1.2, 0.4],
+    position: [-2.2, 0.7, 0.3],
     color: '#54d59a',
     description: 'Multilingual interactive booking, doctor discovery, reminders, and report queries over WhatsApp.',
     statusText: 'WhatsApp Cloud API',
@@ -29,7 +29,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'safety_firewall',
     name: 'Clinical Safety Firewall',
     category: 'Zero-LLM Deterministic Guard',
-    position: [0, 2.1, 0.5],
+    position: [0, 0.95, 0.4],
     color: '#00e5ff',
     description: 'Deterministic rule engine validating clinical triage and red-flagging medical emergencies with zero hallucination.',
     statusText: 'Deterministic Zero-LLM',
@@ -38,7 +38,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'appointments',
     name: 'Doctor & Slot Engine',
     category: 'Scheduling Intelligence',
-    position: [2.3, 1.1, -0.3],
+    position: [2.2, 0.7, -0.3],
     color: '#168cff',
     description: 'Real-time doctor calendar sync, automated leave slot cancellation, and digital queue token generation.',
     statusText: 'Automated Rescheduling',
@@ -47,7 +47,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'payments',
     name: 'Payment & Deposit Gating',
     category: 'Financial Control',
-    position: [2.3, -1.1, 0.4],
+    position: [2.4, -0.5, 0.3],
     color: '#38bdf8',
     description: 'Razorpay payment links and mandatory deposit gating before slot reservation to eliminate no-shows.',
     statusText: 'Razorpay Verified',
@@ -56,7 +56,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'emr_sync',
     name: 'Non-Invasive EMR Sync',
     category: 'Legacy Integration',
-    position: [-2.3, -1.1, -0.4],
+    position: [-2.4, -0.5, -0.3],
     color: '#818cf8',
     description: 'Automated browser and API orchestration bridging legacy hospital EMR databases without vendor changes.',
     statusText: 'Non-Invasive Robotic Sync',
@@ -65,7 +65,7 @@ export const HOSPITAL_NODES: HospitalNode[] = [
     id: 'admin_dashboard',
     name: 'Hospital Operations Hub',
     category: 'Executive Control',
-    position: [0, -2.2, -0.5],
+    position: [0, -0.95, -0.4],
     color: '#34d399',
     description: 'Multi-branch administrative visibility, patient flow telemetry, and DPDP consent lifecycle governance.',
     statusText: 'Multi-Tenant Live Telemetry',
@@ -228,7 +228,7 @@ function KriyaCore({ activeNodeId }: { activeNodeId: string | null }) {
       <Float speed={1.8} rotationIntensity={0.2} floatIntensity={0.3}>
         {/* Core Hospital OS Processor */}
         <mesh ref={innerRef}>
-          <octahedronGeometry args={[0.7, 1]} />
+          <octahedronGeometry args={[0.62, 1]} />
           <meshStandardMaterial
             color="#54d59a"
             emissive="#00e5ff"
@@ -240,7 +240,7 @@ function KriyaCore({ activeNodeId }: { activeNodeId: string | null }) {
 
         {/* Outer Safety Barrier / Cage */}
         <mesh ref={shieldRef}>
-          <dodecahedronGeometry args={[1.4, 0]} />
+          <dodecahedronGeometry args={[0.95, 0]} />
           <meshStandardMaterial
             color="#00e5ff"
             wireframe
@@ -274,7 +274,7 @@ function KriyaSceneContent({
   });
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} position={[0, -0.1, 0]}>
       <ambientLight intensity={0.35} />
       <pointLight position={[6, 6, 6]} intensity={1.3} color="#54d59a" />
       <pointLight position={[-6, -6, -6]} intensity={0.9} color="#00e5ff" />
@@ -307,8 +307,7 @@ export function KriyaHospitalScene() {
       style={{
         position: 'relative',
         width: '100%',
-        height: '100%',
-        minHeight: '440px',
+        minHeight: '480px',
         display: 'flex',
         flexDirection: 'column',
         borderRadius: 'var(--radius-xl)',
@@ -373,9 +372,9 @@ export function KriyaHospitalScene() {
       </div>
 
       {/* 3D WebGL Canvas */}
-      <div style={{ flex: 1, position: 'relative', width: '100%', minHeight: '340px' }}>
+      <div style={{ position: 'relative', width: '100%', height: '340px', flexShrink: 0 }}>
         <Canvas
-          camera={{ position: [0, 0, 5.8], fov: 48 }}
+          camera={{ position: [0, 0, 6.0], fov: 42 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true }}
           style={{ background: 'transparent' }}

@@ -20,7 +20,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'diagnostics',
     name: 'Diagnostics',
     category: 'Lab Intelligence',
-    position: [-2.4, 1.1, 0.4],
+    position: [-2.2, 0.7, 0.3],
     color: '#168cff',
     description: 'Automated lab test booking, specimen chain-of-custody tracking & AI report interpretation.',
     metric: 'Tamper-Evident Tracking',
@@ -29,7 +29,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'home_healthcare',
     name: 'Home Healthcare',
     category: 'Spatial Dispatch',
-    position: [2.3, 1.2, -0.3],
+    position: [2.2, 0.7, -0.3],
     color: '#00e5ff',
     description: 'PostGIS real-time phlebotomist dispatch with GPS proximity matching and live patient ETA.',
     metric: 'PostGIS Live Routing',
@@ -38,7 +38,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'telemedicine',
     name: 'Telemedicine',
     category: 'Clinical Video',
-    position: [2.4, -1.0, 0.5],
+    position: [2.4, -0.5, 0.3],
     color: '#55dcff',
     description: 'Verified doctor video consultation with live translated captions and instant e-prescriptions.',
     metric: 'NMC Registry Verified',
@@ -47,7 +47,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'pharmacy',
     name: 'Pharmacy Fulfillment',
     category: 'Dark-Store Network',
-    position: [-2.2, -1.2, -0.4],
+    position: [-2.4, -0.5, -0.3],
     color: '#38bdf8',
     description: 'Geofenced dark-store pharmacy matching with DrugShield Schedule X validation.',
     metric: 'DrugShield Safety',
@@ -56,7 +56,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'patient_whatsapp',
     name: 'Patient Dual Access',
     category: 'Web + WhatsApp',
-    position: [0, -2.3, 0.6],
+    position: [0, -1.05, 0.4],
     color: '#60a5fa',
     description: 'Zero-friction patient entry via web portal and native WhatsApp for instant booking.',
     metric: 'Zero-App Barrier',
@@ -65,7 +65,7 @@ export const HEALTHCARE_NODES: HealthcareNode[] = [
     id: 'abdm_records',
     name: 'ABDM / FHIR',
     category: 'National Interoperability',
-    position: [0, 2.3, -0.5],
+    position: [0, 1.05, -0.4],
     color: '#34d399',
     description: 'ABHA-linked digital health records, M1/M2 milestone integration & FHIR R4 standard data exchange.',
     metric: 'ABHA Integrated',
@@ -235,7 +235,7 @@ function CoreSystem({ activeNodeId }: { activeNodeId: string | null }) {
       <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.3}>
         {/* Core Heart */}
         <mesh ref={coreMeshRef}>
-          <dodecahedronGeometry args={[0.65, 0]} />
+          <dodecahedronGeometry args={[0.62, 0]} />
           <meshStandardMaterial
             color="#168cff"
             emissive="#168cff"
@@ -246,8 +246,8 @@ function CoreSystem({ activeNodeId }: { activeNodeId: string | null }) {
         </mesh>
 
         {/* Outer Hex Lattice / Shield */}
-        <mesh ref={outerCageRef} scale={1.25}>
-          <icosahedronGeometry args={[0.75, 1]} />
+        <mesh ref={outerCageRef} scale={1.2}>
+          <icosahedronGeometry args={[0.7, 1]} />
           <meshStandardMaterial
             color="#55dcff"
             wireframe
@@ -260,12 +260,12 @@ function CoreSystem({ activeNodeId }: { activeNodeId: string | null }) {
 
         {/* Concentric System Rings */}
         <mesh ref={ring1Ref} rotation={[Math.PI / 4, 0, 0]}>
-          <torusGeometry args={[1.3, 0.015, 12, 48]} />
+          <torusGeometry args={[1.2, 0.015, 12, 48]} />
           <meshBasicMaterial color="#168cff" transparent opacity={0.4} />
         </mesh>
 
         <mesh ref={ring2Ref} rotation={[-Math.PI / 3, Math.PI / 6, 0]}>
-          <torusGeometry args={[1.65, 0.012, 12, 48]} />
+          <torusGeometry args={[1.55, 0.012, 12, 48]} />
           <meshBasicMaterial color="#00e5ff" transparent opacity={0.3} />
         </mesh>
       </Float>
@@ -292,7 +292,7 @@ function SceneContent({
   });
 
   return (
-    <group ref={containerRef}>
+    <group ref={containerRef} position={[0, -0.05, 0]}>
       <ambientLight intensity={0.35} />
       <pointLight position={[6, 6, 6]} intensity={1.4} color="#168cff" />
       <pointLight position={[-6, -6, -6]} intensity={0.8} color="#00e5ff" />
@@ -327,8 +327,7 @@ export function CallMedexSystemScene() {
       style={{
         position: 'relative',
         width: '100%',
-        height: '100%',
-        minHeight: '440px',
+        minHeight: '480px',
         display: 'flex',
         flexDirection: 'column',
         borderRadius: 'var(--radius-xl)',
@@ -393,9 +392,9 @@ export function CallMedexSystemScene() {
       </div>
 
       {/* 3D WebGL Canvas */}
-      <div style={{ flex: 1, position: 'relative', width: '100%', minHeight: '340px' }}>
+      <div style={{ position: 'relative', width: '100%', height: '340px', flexShrink: 0 }}>
         <Canvas
-          camera={{ position: [0, 0, 5.8], fov: 48 }}
+          camera={{ position: [0, 0, 6.0], fov: 42 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true }}
           style={{ background: 'transparent' }}
