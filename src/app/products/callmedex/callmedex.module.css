@@ -1,40 +1,83 @@
+/* ============================================================
+   XYLARC AI — CallMedex Standalone Business Experience Styles
+   ============================================================ */
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-20);
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+}
+
 .heroVisual {
   position: relative;
-  height: 400px;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
-  background: var(--surface-card);
+  min-height: 460px;
+  border-radius: var(--radius-2xl);
   overflow: hidden;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
   .heroVisual {
-    height: 300px;
+    min-height: 420px;
   }
 }
 
 .heroTagRow {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin-bottom: var(--space-4);
   flex-wrap: wrap;
 }
 
-.heroTitle {
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+.endorsementBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(22, 140, 255, 0.12);
+  border: 1px solid rgba(22, 140, 255, 0.35);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--blue-1);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+}
+
+.endorsementDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.heroTitle {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--text-0);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .heroTagline {
-  font-size: var(--text-xl);
-  color: var(--text-0);
-  font-weight: 500;
-  margin-bottom: var(--space-3);
+  font-size: clamp(var(--text-xl), 2.5vw, var(--text-2xl));
+  color: var(--blue-1);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
 }
 
 .heroDesc {
@@ -48,9 +91,69 @@
 .heroCtas {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
+.heroQuickMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+}
+
+.heroQuickMeta a {
+  color: var(--blue-1);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.heroQuickMeta a:hover {
+  color: var(--cyan);
+}
+
+/* ── Metrics Banner ── */
+.metricsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-8);
+  background: linear-gradient(90deg, rgba(14, 24, 42, 0.6) 0%, rgba(8, 14, 24, 0.8) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(22, 140, 255, 0.2);
+  margin-bottom: var(--space-20);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .metricsStrip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: var(--space-5);
+  }
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricVal {
+  font-family: var(--font-mono);
+  font-size: clamp(var(--text-xl), 2vw, var(--text-2xl));
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.metricLabel {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+}
+
+/* ── Problem & Solution Block ── */
 .probCard {
   padding: var(--space-8);
   border-color: rgba(255, 100, 119, 0.25);
@@ -93,6 +196,118 @@
   line-height: var(--leading-relaxed);
 }
 
+/* ── External Live Platform Panel (CallMedex.com) ── */
+.externalPortalPanel {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, rgba(16, 32, 60, 0.8) 0%, rgba(8, 16, 30, 0.95) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  padding: var(--space-10);
+  margin-bottom: var(--space-20);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.externalPortalGlow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.portalGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+@media (max-width: 860px) {
+  .portalGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portalBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--cyan);
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+
+.portalTitle {
+  font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+  font-weight: 700;
+  color: var(--text-0);
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.02em;
+}
+
+.portalDesc {
+  color: var(--text-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.portalServicesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.portalServicePill {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+}
+
+.portalActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.portalDestinationBox {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: rgba(4, 10, 20, 0.7);
+  border: 1px solid rgba(22, 140, 255, 0.3);
+  width: 100%;
+}
+
+.portalDestUrl {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: var(--space-2);
+}
+
+.portalDestSub {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+}
+
+/* ── Integration Protocols ── */
 .protocolGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -138,26 +353,6 @@
   background: linear-gradient(90deg, transparent, var(--blue-0), var(--cyan), transparent);
 }
 
-.kriyaContactModule {
-  padding: var(--space-8);
-  margin-bottom: var(--space-20);
-  border: 1px solid rgba(84, 213, 154, 0.25);
-  background: linear-gradient(180deg, rgba(10, 32, 24, 0.6) 0%, rgba(8, 20, 16, 0.8) 100%);
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-}
-
-.kriyaContactModule::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--success), var(--cyan), transparent);
-}
-
 .contactGrid {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -193,34 +388,13 @@
   text-decoration: none;
   word-break: break-all;
   overflow-wrap: anywhere;
-  transition: all var(--trans-fast);
+  transition: all var(--duration-fast);
   margin-bottom: var(--space-2);
 }
 
 .contactEmailLink:hover {
   color: var(--cyan);
   text-shadow: 0 0 12px rgba(85, 220, 255, 0.4);
-}
-
-.contactEmailLink:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
-}
-
-.kriyaEmailLink {
-  color: var(--cyan);
-}
-
-.kriyaEmailLink:hover {
-  color: var(--success);
-  text-shadow: 0 0 12px rgba(84, 213, 154, 0.4);
-}
-
-.kriyaEmailLink:focus-visible {
-  outline: 2px solid var(--success);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
 }
 
 .contactDesc {

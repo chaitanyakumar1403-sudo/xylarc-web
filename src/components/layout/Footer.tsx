@@ -52,15 +52,28 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Products */}
+          {/* Products & Platforms */}
           <div className={styles.col}>
-            <h3 className={styles.colTitle}>Products</h3>
+            <h3 className={styles.colTitle}>Platforms</h3>
             <ul className={styles.colLinks}>
               {footerNav.products.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className={styles.colLink}>
-                    {item.label}
-                  </Link>
+                  {'external' in item && item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.colLink}
+                      style={{ color: 'var(--cyan)' }}
+                      aria-label={`${item.label} (opens in new tab)`}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link href={item.href} className={styles.colLink}>
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -68,7 +81,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className={styles.col}>
-            <h3 className={styles.colTitle}>Contact</h3>
+            <h3 className={styles.colTitle}>Direct Channels</h3>
             <ul className={styles.colLinks}>
               <li className={styles.contactItem}>
                 <span className={styles.contactItemLabel}>Direct Phone</span>
@@ -92,6 +105,7 @@ export function Footer() {
                   href={companyContacts.products.kriyaAI.emailHref}
                   className={`${styles.colLink} ${styles.emailLink}`}
                   aria-label="Email Kriya AI team"
+                  style={{ color: 'var(--success)' }}
                 >
                   {companyContacts.products.kriyaAI.email}
                 </a>

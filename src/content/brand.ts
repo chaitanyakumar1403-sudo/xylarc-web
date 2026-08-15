@@ -1,7 +1,7 @@
 /**
  * XYLARC AI — Brand Truth
- * Source: CLAUDE.md §1, §2, §3, §75
- * Single source of truth for brand constants.
+ * Source: CLAUDE.md §1, §2, §3, §18-20, §75
+ * Single source of truth for brand constants and entity architecture.
  */
 
 export const brand = {
@@ -12,7 +12,14 @@ export const brand = {
   statement: 'We engineer intelligent systems that automate complex business operations.',
   category: 'Intelligent Systems & Automation Engineering',
   description:
-    'Xylarc AI engineers intelligent systems, SaaS platforms, and automation solutions that connect workflows, integrate business systems, and turn complex operations into scalable technology.',
+    'Xylarc AI is a technology engineering organization that builds proprietary technology businesses, intelligent SaaS platforms, and enterprise automation infrastructure.',
+  relationshipRules: {
+    callmedexEndorsement: 'Engineered by Xylarc AI',
+    callmedexEcosystem: 'An Xylarc AI healthcare technology business',
+    kriyaAiEndorsement: 'Engineered by Xylarc AI',
+    kriyaAiEcosystem: 'A Xylarc AI healthcare SaaS platform',
+    ecosystemTagline: 'Part of the Xylarc AI technology ecosystem',
+  },
 } as const;
 
 export const companyContacts = {
@@ -24,6 +31,8 @@ export const companyContacts = {
     locationShort: 'Vizag, India',
     address: 'Visakhapatnam, Andhra Pradesh, India',
     consultationHref: '/contact',
+    email: 'connect@xylarcai.com',
+    emailHref: 'mailto:connect@xylarcai.com',
   },
   products: {
     callmedex: {
@@ -32,8 +41,11 @@ export const companyContacts = {
       label: 'CallMedex Inquiries',
       email: 'callmedex@xylarcai.com',
       emailHref: 'mailto:callmedex@xylarcai.com',
-      description: 'Healthcare platform inquiries, deployment specifications, and clinical workflow architecture discussions.',
+      description: 'Healthcare platform inquiries, clinical workflow architecture discussions, and deployment specifications.',
       cta: 'Contact CallMedex',
+      externalUrl: 'https://www.callmedex.com',
+      externalLabel: 'Visit CallMedex.com',
+      relationship: 'Engineered by Xylarc AI',
     },
     kriyaAI: {
       id: 'kriya-ai',
@@ -43,6 +55,7 @@ export const companyContacts = {
       emailHref: 'mailto:kriyaai@xylarcai.com',
       description: 'Hospital WhatsApp operating system demonstrations, zero-LLM safety reviews, and deployment inquiries.',
       cta: 'Contact Kriya AI',
+      relationship: 'Engineered by Xylarc AI',
     },
   },
 } as const;
@@ -60,15 +73,29 @@ export const contact = {
 export const seo = {
   title: 'Xylarc AI | Intelligent Systems, SaaS & Business Automation',
   description:
-    'Xylarc AI engineers intelligent systems, SaaS platforms, and automation solutions that connect workflows, integrate business systems, and turn complex operations into scalable technology.',
+    'Xylarc AI engineers intelligent systems, proprietary technology businesses, and automation solutions that connect workflows, integrate business systems, and turn complex operations into scalable technology.',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://xylarc.ai',
 } as const;
 
 export const navigation = [
-  { label: 'Products', href: '/products', children: [
-    { label: 'CallMedex', href: '/products/callmedex', description: 'AI-native healthcare orchestration platform' },
-    { label: 'Kriya AI', href: '/products/kriya-ai', description: 'AI-powered WhatsApp hospital operating system' },
-  ]},
+  {
+    label: 'Products',
+    href: '/products',
+    children: [
+      {
+        label: 'CallMedex',
+        href: '/products/callmedex',
+        description: 'Major healthcare technology business engineered by Xylarc AI',
+        badge: 'Healthcare Business',
+      },
+      {
+        label: 'Kriya AI',
+        href: '/products/kriya-ai',
+        description: 'Hospital WhatsApp operating system SaaS platform',
+        badge: 'Hospital SaaS',
+      },
+    ],
+  },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
   { label: 'Technology', href: '/technology' },
@@ -88,8 +115,9 @@ export const footerNav = {
     { label: 'Contact', href: '/contact' },
   ],
   products: [
-    { label: 'CallMedex', href: '/products/callmedex' },
-    { label: 'Kriya AI', href: '/products/kriya-ai' },
+    { label: 'CallMedex (Healthcare Platform)', href: '/products/callmedex' },
+    { label: 'CallMedex.com (Live Portal ↗)', href: 'https://www.callmedex.com', external: true },
+    { label: 'Kriya AI (Hospital OS)', href: '/products/kriya-ai' },
   ],
   legal: [
     { label: 'Privacy', href: '/privacy' },
@@ -100,8 +128,9 @@ export const footerNav = {
 
 export const cta = {
   primary: { label: 'Request a Solution', href: '/contact' },
-  secondary: { label: 'Explore Our Products', href: '/products' },
+  secondary: { label: 'Explore Our Platforms', href: '/products' },
   callmedex: { label: 'Explore CallMedex', href: '/products/callmedex' },
+  callmedexExternal: { label: 'Visit CallMedex.com ↗', href: 'https://www.callmedex.com' },
   kriya: { label: 'Explore Kriya AI', href: '/products/kriya-ai' },
   consultation: { label: 'Book a Consultation', href: '/contact' },
   discuss: { label: 'Discuss Your Workflow', href: '/contact' },
@@ -122,4 +151,3 @@ export const brandConfig = {
     technology: 'Modular orchestration connecting legacy systems and APIs.',
   },
 };
-

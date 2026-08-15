@@ -49,7 +49,7 @@ export default function TechnologyPage() {
 
       <Container>
         {/* Header */}
-        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-12)' }}>
+        <div style={{ maxWidth: '900px', marginInline: 'auto', marginBottom: 'var(--space-12)', textAlign: 'center' }}>
           <SectionHeading
             eyebrow="System Architecture"
             title="Engineered for Deterministic Action"

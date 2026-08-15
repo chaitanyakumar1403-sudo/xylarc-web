@@ -3,10 +3,19 @@
   flex-direction: column;
   gap: var(--space-4);
   margin-bottom: var(--space-12);
+  width: 100%;
 }
 
 .center {
   align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.center .title,
+.center .subtitle,
+.center .eyebrow {
+  margin-inline: auto;
   text-align: center;
 }
 
@@ -27,17 +36,19 @@
 .title {
   font-size: clamp(2rem, 3.5vw, 2.75rem);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--text-0);
-  max-width: 800px;
+  max-width: 920px;
+  text-wrap: balance;
 }
 
 .subtitle {
   font-size: 1.125rem;
   color: var(--text-1);
-  max-width: 650px;
+  max-width: 740px;
   line-height: 1.65;
+  text-wrap: balance;
 }
 
 @media (max-width: 768px) {

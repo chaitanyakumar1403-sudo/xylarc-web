@@ -60,7 +60,7 @@ export default function ContactPage() {
 
       <Container>
         {/* Header */}
-        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-12)' }}>
+        <div style={{ maxWidth: '900px', marginInline: 'auto', marginBottom: 'var(--space-12)', textAlign: 'center' }}>
           <SectionHeading
             eyebrow="Initiate Conversation"
             title="Book an Engineering Consultation"
@@ -68,9 +68,9 @@ export default function ContactPage() {
           />
         </div>
 
-        <div className="grid-12">
+        <div className="grid-12" style={{ alignItems: 'flex-start', marginBottom: 'var(--space-20)' }}>
           {/* Form Column */}
-          <div className="col-span-8">
+          <div className="col-span-7">
             <GlassPanel style={{ padding: 'var(--space-8)' }}>
               {status === 'success' ? (
                 <div className={styles.successBox}>
@@ -163,7 +163,7 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Row 3: Select Options */}
+                  {/* Row 3: Company Type, Interest, Scale */}
                   <div className={styles.formGrid3}>
                     <div className={styles.formGroup}>
                       <label htmlFor="companyType" className={styles.label}>
@@ -176,10 +176,10 @@ export default function ContactPage() {
                         onChange={handleChange}
                         className={styles.select}
                       >
-                        <option value="Hospital / Healthcare">Hospital / Healthcare</option>
                         <option value="Enterprise">Enterprise</option>
-                        <option value="SaaS Startup">SaaS Startup</option>
-                        <option value="Diagnostic Network">Diagnostic Network</option>
+                        <option value="Hospital / Healthcare Group">Hospital / Healthcare</option>
+                        <option value="High-Growth SaaS / Startup">Growth Startup</option>
+                        <option value="Mid-Market Business">Mid-Market</option>
                         <option value="Other">Other</option>
                       </select>
                     </div>
@@ -195,11 +195,12 @@ export default function ContactPage() {
                         onChange={handleChange}
                         className={styles.select}
                       >
-                        <option value="CallMedex Platform">CallMedex Platform</option>
-                        <option value="Kriya AI WhatsApp OS">Kriya AI WhatsApp OS</option>
-                        <option value="AI Agent Development">AI Agent Development</option>
                         <option value="Workflow Automation">Workflow Automation</option>
-                        <option value="Custom Engineering">Custom Engineering</option>
+                        <option value="Autonomous AI Agents">Autonomous AI Agents</option>
+                        <option value="CallMedex Healthcare Platform">CallMedex Platform</option>
+                        <option value="Kriya AI Hospital OS">Kriya AI Hospital OS</option>
+                        <option value="Custom Integrations / RPA">Custom RPA & Tools</option>
+                        <option value="Other Technical Project">Other Consultation</option>
                       </select>
                     </div>
 
@@ -214,10 +215,10 @@ export default function ContactPage() {
                         onChange={handleChange}
                         className={styles.select}
                       >
-                        <option value="under-1000-req-mo">&lt; 1,000 req/mo</option>
-                        <option value="1,000 - 10,000 req/mo">1,000 - 10,000 req/mo</option>
-                        <option value="10,000 - 100,000 req/mo">10,000 - 100,000 req/mo</option>
-                        <option value="100,000+ req/mo">100,000+ req/mo</option>
+                        <option value="< 1,000 req/mo">&lt; 1,000 req/mo</option>
+                        <option value="1,000 - 10,000 req/mo">1,000 - 10k req/mo</option>
+                        <option value="10,000 - 100,000 req/mo">10k - 100k req/mo</option>
+                        <option value="100,000+ req/mo">100k+ req/mo</option>
                       </select>
                     </div>
                   </div>
@@ -261,9 +262,11 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Details Column */}
-          <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+          <div className="col-span-5" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
             <GlassPanel style={{ padding: 'var(--space-6)' }}>
-              <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-4)' }}>Direct Contact Channels</h3>
+              <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-4)' }}>
+                Direct Contact Channels
+              </h3>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
                 <div className={styles.infoCard}>
@@ -272,10 +275,23 @@ export default function ContactPage() {
                 </div>
 
                 <div className={styles.infoCard}>
-                  <div className={styles.infoLabel}>Direct Phone</div>
+                  <div className={styles.infoLabel}>Direct Phone & WhatsApp</div>
                   <div className={styles.infoVal}>
                     <a href={companyContacts.company.phoneHref} className={styles.phoneLink}>
                       {companyContacts.company.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className={styles.infoCard}>
+                  <div className={styles.infoLabel}>General Engineering Enquiries</div>
+                  <div className={styles.infoVal}>
+                    <a
+                      href={companyContacts.company.emailHref}
+                      className={styles.productEmailLink}
+                      aria-label="Email Xylarc AI team"
+                    >
+                      <span>✉</span> {companyContacts.company.email}
                     </a>
                   </div>
                 </div>
@@ -285,12 +301,13 @@ export default function ContactPage() {
                   <a
                     href={companyContacts.products.callmedex.emailHref}
                     className={styles.productEmailLink}
+                    style={{ color: 'var(--cyan)' }}
                     aria-label="Email CallMedex team"
                   >
                     <span>✉</span> {companyContacts.products.callmedex.email}
                   </a>
                   <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
-                    Healthcare platform & diagnostic workflows
+                    Healthcare technology business & diagnostics workflows
                   </p>
                 </div>
 
@@ -299,12 +316,13 @@ export default function ContactPage() {
                   <a
                     href={companyContacts.products.kriyaAI.emailHref}
                     className={styles.productEmailLink}
+                    style={{ color: 'var(--success)' }}
                     aria-label="Email Kriya AI team"
                   >
                     <span>✉</span> {companyContacts.products.kriyaAI.email}
                   </a>
                   <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
-                    Hospital WhatsApp automation & clinical safety
+                    Hospital WhatsApp automation SaaS & clinical safety
                   </p>
                 </div>
               </div>
@@ -313,7 +331,7 @@ export default function ContactPage() {
             <GlassPanel style={{ padding: 'var(--space-6)' }}>
               <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>Technical Confidentiality</h3>
               <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', lineHeight: 'var(--leading-relaxed)' }}>
-                All technical disclosures and process discussions are treated under strict confidentiality. We do not share project specifications with third parties.
+                All technical disclosures and process discussions are treated under strict confidentiality. We do not share project specifications or operational data with third parties.
               </p>
             </GlassPanel>
           </div>

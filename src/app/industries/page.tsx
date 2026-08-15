@@ -20,7 +20,7 @@ export default function IndustriesPage() {
 
       <Container>
         {/* Header */}
-        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-12)' }}>
+        <div style={{ maxWidth: '900px', marginInline: 'auto', marginBottom: 'var(--space-12)', textAlign: 'center' }}>
           <SectionHeading
             eyebrow="Target Industry Sectors"
             title="Engineered for Operations-Heavy Sectors"

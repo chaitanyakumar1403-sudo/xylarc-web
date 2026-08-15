@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <main className="page-wrapper">
       <Container>
-        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-8)' }}>
+        <div style={{ maxWidth: '800px', marginInline: 'auto', marginBottom: 'var(--space-8)', textAlign: 'center' }}>
           <SectionHeading
             eyebrow="Legal & Governance"
             title="Terms of Service"

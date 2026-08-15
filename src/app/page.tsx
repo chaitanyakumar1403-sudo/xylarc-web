@@ -3,7 +3,6 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { brand, cta } from '@/content/brand';
-import { products } from '@/content/products';
 import { services } from '@/content/services';
 import { industries } from '@/content/industries';
 import { Button } from '@/components/ui/Button';
@@ -149,34 +148,81 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══ 4. PRODUCTS ═══ */}
+      {/* ═══ 4. PROPRIETARY TECHNOLOGY & PLATFORMS ═══ */}
       <section className={`section ${styles.products}`} aria-labelledby="products-heading">
         <div className="container">
           <SectionHeading
-            eyebrow="Products"
-            title="Built for real-world complexity."
-            subtitle="Xylarc's platforms turn complex domain workflows into intelligent, connected experiences."
+            eyebrow="Proprietary Technology"
+            title="Systems We Engineered and Brought to Life."
+            subtitle="Xylarc AI designs, builds, and operates high-scale technology platforms and bespoke intelligent infrastructure."
           />
           <div className={styles.productGrid}>
-            {products.map((product) => (
-              <Link key={product.id} href={product.href} className={styles.productCardLink}>
-                <GlassPanel hover as="article" className={styles.productCard}>
-                  <div className={styles.productAccent} style={{ background: product.color }} aria-hidden="true" />
-                  <span className="eyebrow">{product.name}</span>
-                  <h3 className={styles.productName}>{product.name}</h3>
-                  <p className={styles.productTagline}>{product.tagline}</p>
-                  <p className={styles.productDesc}>{product.description}</p>
-                  <div className={styles.productDiffs}>
-                    {product.differentiators.slice(0, 4).map((d) => (
-                      <span key={d} className={styles.productDiff}>{d}</span>
-                    ))}
-                  </div>
-                  <span className={styles.productCta}>
-                    Explore {product.name} →
-                  </span>
-                </GlassPanel>
-              </Link>
-            ))}
+            {/* CallMedex Standalone Business Card */}
+            <GlassPanel hover as="article" className={styles.productCard}>
+              <div className={styles.productAccent} style={{ background: '#168cff' }} aria-hidden="true" />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <span className="eyebrow" style={{ color: 'var(--blue-1)' }}>Healthcare Technology Business</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-3)', background: 'rgba(255, 255, 255, 0.04)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--line)' }}>
+                  Engineered by Xylarc AI
+                </span>
+              </div>
+              <h3 className={styles.productName}>CallMedex</h3>
+              <p className={styles.productTagline}>Healthcare Technology, Reimagined.</p>
+              <p className={styles.productDesc}>
+                A major healthcare technology platform engineered by Xylarc AI to orchestrate diagnostics, home healthcare, telemedicine, pharmacy fulfillment and connected digital health workflows.
+              </p>
+              <div className={styles.productDiffs}>
+                <span className={styles.productDiff}>PostGIS Spatial Dispatch</span>
+                <span className={styles.productDiff}>Specimen Chain-of-Custody</span>
+                <span className={styles.productDiff}>ABDM & FHIR Interoperability</span>
+                <span className={styles.productDiff}>Dual Web + WhatsApp</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: 'auto', paddingTop: 'var(--space-4)', borderTop: '1px solid var(--line)' }}>
+                <Link href="/products/callmedex" className={styles.productCta}>
+                  Explore CallMedex →
+                </Link>
+                <a
+                  href="https://www.callmedex.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.productCta}
+                  style={{ color: 'var(--cyan)' }}
+                  aria-label="Visit external CallMedex website (opens in new tab)"
+                >
+                  Visit CallMedex.com ↗
+                </a>
+              </div>
+            </GlassPanel>
+
+            {/* Kriya AI SaaS Card */}
+            <GlassPanel hover as="article" className={styles.productCard}>
+              <div className={styles.productAccent} style={{ background: '#54d59a' }} aria-hidden="true" />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <span className="eyebrow" style={{ color: 'var(--success)' }}>Hospital AI SaaS Platform</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-3)', background: 'rgba(255, 255, 255, 0.04)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--line)' }}>
+                  Engineered by Xylarc AI
+                </span>
+              </div>
+              <h3 className={styles.productName}>Kriya AI</h3>
+              <p className={styles.productTagline}>The AI Operating Layer for Hospitals.</p>
+              <p className={styles.productDesc}>
+                An AI-powered WhatsApp hospital operating system designed to automate patient communication, appointment workflows, payment gating, reminders, report retrieval and healthcare operations.
+              </p>
+              <div className={styles.productDiffs}>
+                <span className={styles.productDiff}>Zero-LLM Clinical Safety</span>
+                <span className={styles.productDiff}>WhatsApp Hospital OS</span>
+                <span className={styles.productDiff}>Non-Invasive EMR Sync</span>
+                <span className={styles.productDiff}>Payment & Deposit Gating</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: 'auto', paddingTop: 'var(--space-4)', borderTop: '1px solid var(--line)' }}>
+                <Link href="/products/kriya-ai" className={styles.productCta} style={{ color: 'var(--success)' }}>
+                  Explore Kriya AI →
+                </Link>
+                <Link href="/contact" className={styles.productCta} style={{ color: 'var(--text-2)' }}>
+                  Book Demo →
+                </Link>
+              </div>
+            </GlassPanel>
           </div>
         </div>
       </section>

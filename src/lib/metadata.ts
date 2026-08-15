@@ -1,7 +1,7 @@
 /**
- * XYLARC AI — Metadata Helper
+ * XYLARC AI — Metadata & SEO Architecture Helper
  * Source: CLAUDE.md §36, §61, §45
- * Generates consistent SEO metadata for all pages.
+ * Generates consistent SEO metadata and Schema.org structured data.
  */
 
 import type { Metadata } from 'next';
@@ -51,6 +51,7 @@ export function generateOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: brand.nameSentence,
+    legalName: brand.nameSentence,
     description: brand.description,
     url: seo.siteUrl,
     contactPoint: [
@@ -63,13 +64,13 @@ export function generateOrganizationSchema() {
         '@type': 'ContactPoint',
         email: companyContacts.products.callmedex.email,
         contactType: 'sales',
-        productSupported: companyContacts.products.callmedex.name,
+        productSupported: 'CallMedex Healthcare Technology Platform',
       },
       {
         '@type': 'ContactPoint',
         email: companyContacts.products.kriyaAI.email,
         contactType: 'sales',
-        productSupported: companyContacts.products.kriyaAI.name,
+        productSupported: 'Kriya AI Hospital Operating System',
       },
     ],
     address: {
@@ -78,6 +79,28 @@ export function generateOrganizationSchema() {
       addressRegion: 'Andhra Pradesh',
       addressCountry: 'IN',
     },
+    makesOffer: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'SoftwareApplication',
+          name: 'CallMedex',
+          applicationCategory: 'HealthApplication',
+          description: 'Healthcare orchestration platform engineered by Xylarc AI connecting diagnostics, spatial dispatch, telemedicine, and pharmacy.',
+          url: 'https://www.callmedex.com',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'SoftwareApplication',
+          name: 'Kriya AI',
+          applicationCategory: 'BusinessApplication',
+          description: 'WhatsApp hospital operating system SaaS engineered by Xylarc AI with deterministic clinical safety firewall.',
+          url: `${seo.siteUrl}/products/kriya-ai`,
+        },
+      },
+    ],
   };
 }
 

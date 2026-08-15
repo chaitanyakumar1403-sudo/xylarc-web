@@ -20,7 +20,7 @@ export default function ServicesPage() {
 
       <Container>
         {/* Header */}
-        <div style={{ maxWidth: '800px', marginBottom: 'var(--space-12)' }}>
+        <div style={{ maxWidth: '900px', marginInline: 'auto', marginBottom: 'var(--space-12)', textAlign: 'center' }}>
           <SectionHeading
             eyebrow="Custom Systems Engineering"
             title="Engineering Outcomes, Not Selling Hours"

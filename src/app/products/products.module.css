@@ -1,100 +1,336 @@
-.productCard {
+/* ============================================================
+   XYLARC AI — Products Page Architecture Styles
+   ============================================================ */
+
+.ecosystemSection {
+  margin-bottom: var(--space-20);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  padding: var(--space-8);
+  align-items: center;
+  width: 100%;
 }
 
-.headerRow {
+.sectionHeader {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.categoryHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.categoryTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+}
+
+.categoryBadge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(22, 140, 255, 0.1);
+  color: var(--blue-1);
+  border: 1px solid rgba(22, 140, 255, 0.25);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+/* ── CallMedex Flagship Standalone Card (High Visual Weight) ── */
+.flagshipCard {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(135deg, rgba(14, 24, 42, 0.75) 0%, rgba(8, 12, 22, 0.9) 100%);
+  border: 1px solid rgba(22, 140, 255, 0.35);
+  padding: var(--space-10);
+  margin-bottom: var(--space-12);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: border-color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+
+.flagshipCard:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.flagshipGlow {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(22, 140, 255, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.flagshipBadgeRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
   flex-wrap: wrap;
-}
-
-.productTitle {
-  font-size: var(--text-3xl);
-  font-weight: 600;
-  color: var(--text-0);
-  margin-bottom: var(--space-3);
-}
-
-.productDesc {
-  color: var(--text-1);
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
+  gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
 
-.capSection {
-  margin-bottom: var(--space-8);
-}
-
-.capHeading {
+.endorsementPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
-  margin-bottom: var(--space-3);
-}
-
-.capList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.capItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
   color: var(--text-1);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
 }
 
-.capDot {
+.endorsementDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--blue-1);
+  box-shadow: 0 0 8px var(--blue-1);
 }
 
-.ctaRow {
+.flagshipTitle {
+  font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl));
+  font-weight: 700;
+  color: var(--text-0);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-2);
+}
+
+.flagshipTagline {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--blue-1);
+  margin-bottom: var(--space-4);
+}
+
+.flagshipDesc {
+  color: var(--text-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  max-width: 80ch;
+  margin-bottom: var(--space-8);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: rgba(6, 10, 18, 0.6);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(22, 140, 255, 0.15);
+  margin-bottom: var(--space-8);
+}
+
+.statItem {
   display: flex;
-  gap: var(--space-3);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: 2px;
 }
 
-@media (max-width: 640px) {
-  .ctaRow {
-    flex-direction: column;
+.statVal {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.statLabel {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.pillarCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+}
+
+.pillarTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-0);
+  margin-bottom: 4px;
+}
+
+.pillarDesc {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.flagshipCtaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(22, 140, 255, 0.2);
+}
+
+.ctaButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.directEmailLink {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--duration-fast);
+}
+
+.directEmailLink strong {
+  color: var(--blue-1);
+}
+
+.directEmailLink:hover {
+  color: var(--cyan);
+}
+
+/* ── Kriya AI SaaS Card ── */
+.kriyaCard {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(8, 22, 20, 0.75) 0%, rgba(5, 14, 12, 0.9) 100%);
+  border: 1px solid rgba(84, 213, 154, 0.3);
+  padding: var(--space-8);
+  margin-bottom: var(--space-16);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.kriyaCard:hover {
+  border-color: rgba(84, 213, 154, 0.5);
+}
+
+.kriyaTitle {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.kriyaTagline {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--success);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Custom Systems Engineering Panel ── */
+.customPanel {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(18, 14, 32, 0.75) 0%, rgba(10, 8, 20, 0.9) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  padding: var(--space-10);
+  margin-bottom: var(--space-16);
+}
+
+.customHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.customCapabilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.customCapBox {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.customCapTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-0);
+  margin-bottom: 4px;
+}
+
+.customCapDesc {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+  }
+  .customCapabilitiesGrid {
+    grid-template-columns: 1fr;
   }
 }
 
-.customCard {
-  max-width: 800px;
-  margin-inline: auto;
-  padding: var(--space-8);
-  text-align: center;
-}
-
-.customTitle {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--text-0);
-  margin-bottom: var(--space-3);
-}
-
-.customDesc {
-  color: var(--text-2);
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
-  margin-bottom: var(--space-6);
-  max-width: 600px;
-  margin-inline: auto;
+@media (max-width: 640px) {
+  .flagshipCard {
+    padding: var(--space-6);
+  }
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  .ctaButtons {
+    width: 100%;
+    flex-direction: column;
+  }
+  .ctaButtons > * {
+    width: 100%;
+  }
+  .flagshipCtaRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
