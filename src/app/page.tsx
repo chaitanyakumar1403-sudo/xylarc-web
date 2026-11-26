@@ -193,36 +193,6 @@ export default function HomePage() {
                 </a>
               </div>
             </GlassPanel>
-
-            {/* Kriya AI SaaS Card */}
-            <GlassPanel hover as="article" className={styles.productCard}>
-              <div className={styles.productAccent} style={{ background: '#54d59a' }} aria-hidden="true" />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                <span className="eyebrow" style={{ color: 'var(--success)' }}>Hospital AI SaaS Platform</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-3)', background: 'rgba(255, 255, 255, 0.04)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--line)' }}>
-                  Engineered by Xylarc AI
-                </span>
-              </div>
-              <h3 className={styles.productName}>Kriya AI</h3>
-              <p className={styles.productTagline}>The AI Operating Layer for Hospitals.</p>
-              <p className={styles.productDesc}>
-                An AI-powered WhatsApp hospital operating system designed to automate patient communication, appointment workflows, payment gating, reminders, report retrieval and healthcare operations.
-              </p>
-              <div className={styles.productDiffs}>
-                <span className={styles.productDiff}>Zero-LLM Clinical Safety</span>
-                <span className={styles.productDiff}>WhatsApp Hospital OS</span>
-                <span className={styles.productDiff}>Non-Invasive EMR Sync</span>
-                <span className={styles.productDiff}>Payment & Deposit Gating</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: 'auto', paddingTop: 'var(--space-4)', borderTop: '1px solid var(--line)' }}>
-                <Link href="/products/kriya-ai" className={styles.productCta} style={{ color: 'var(--success)' }}>
-                  Explore Kriya AI →
-                </Link>
-                <Link href="/contact" className={styles.productCta} style={{ color: 'var(--text-2)' }}>
-                  Book Demo →
-                </Link>
-              </div>
-            </GlassPanel>
           </div>
         </div>
       </section>

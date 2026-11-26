@@ -23,29 +23,18 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     name: 'CallMedex',
     category: 'Healthcare Business Entity',
     role: 'Flagship Platform Engineered by Xylarc AI',
-    position: [-2.6, 0.15, 0.3],
+    position: [-2.4, 0.15, 0.3],
     color: '#168cff',
     description: 'Standalone healthcare technology business orchestrating diagnostics, phlebotomy dispatch, telemedicine & pharmacy networks.',
     href: '/products/callmedex',
     linkText: 'Explore CallMedex',
   },
   {
-    id: 'kriya_ai',
-    name: 'Kriya AI',
-    category: 'Hospital AI SaaS',
-    role: 'Specialized SaaS Platform Engineered by Xylarc AI',
-    position: [2.6, 0.15, -0.3],
-    color: '#54d59a',
-    description: 'WhatsApp hospital operating system automating appointments, payment gating, reminders & EMR sync with zero-LLM safety.',
-    href: '/products/kriya-ai',
-    linkText: 'Explore Kriya AI',
-  },
-  {
     id: 'custom_systems',
     name: 'Custom AI & Automation',
     category: 'Enterprise Engineering',
     role: 'Bespoke Intelligent Systems for Enterprises',
-    position: [0, -1.4, 0.3],
+    position: [2.4, -0.15, -0.2],
     color: '#8b5cf6',
     description: 'Autonomous agents, workflow orchestration, and high-throughput legacy integration pipelines for enterprise clients.',
     href: '/contact',
@@ -243,7 +232,7 @@ function CentralParentCore({ activeId }: { activeId: string | null }) {
         </mesh>
 
         <OrbitPath radius={1.2} tilt={[Math.PI / 4, 0, 0]} color="#168cff" />
-        <OrbitPath radius={1.55} tilt={[-Math.PI / 3, Math.PI / 6, 0]} color="#54d59a" />
+        <OrbitPath radius={1.55} tilt={[-Math.PI / 3, Math.PI / 6, 0]} color="#00e5ff" />
         <OrbitPath radius={1.9} tilt={[Math.PI / 6, -Math.PI / 4, 0]} color="#8b5cf6" />
       </Float>
     </group>
@@ -272,7 +261,7 @@ function EcosystemContent({
     <group ref={containerRef} position={[0, -0.05, 0]}>
       <ambientLight intensity={0.35} />
       <pointLight position={[6, 6, 6]} intensity={1.4} color="#168cff" />
-      <pointLight position={[-6, -6, -6]} intensity={0.9} color="#54d59a" />
+      <pointLight position={[-6, -6, -6]} intensity={0.9} color="#00e5ff" />
       <pointLight position={[0, 5, -4]} intensity={0.8} color="#8b5cf6" />
 
       <CentralParentCore activeId={activeId} />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GlassPanel } from '@/components/ui/GlassPanel';
-import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
+import { PrimaryButton } from '@/components/ui/Button';
 import { industriesData } from '@/content/industries';
 import { generatePageMetadata } from '@/lib/metadata';
 
@@ -36,14 +36,11 @@ export default function IndustriesPage() {
             </span>
             <h2 style={{ fontSize: 'var(--text-3xl)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-3)' }}>Healthcare & Clinical Networks</h2>
             <p style={{ color: 'var(--text-1)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)', marginBottom: 'var(--space-6)' }}>
-              Our flagship SaaS platforms CallMedex and Kriya AI prove our capability in strict, multi-tenant healthcare orchestration, ABDM/FHIR integration, and Zero-LLM clinical safety firewalls.
+              Our flagship healthcare platform CallMedex proves our capability in strict, multi-tenant healthcare orchestration, ABDM/FHIR integration, spatial dispatch, and clinical safety workflows.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
               <Link href="/products/callmedex">
                 <PrimaryButton size="sm">Explore CallMedex</PrimaryButton>
-              </Link>
-              <Link href="/products/kriya-ai">
-                <SecondaryButton size="sm">Explore Kriya AI</SecondaryButton>
               </Link>
             </div>
           </div>

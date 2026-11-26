@@ -99,17 +99,6 @@ export function Footer() {
                   {companyContacts.products.callmedex.email}
                 </a>
               </li>
-              <li className={styles.contactItem}>
-                <span className={styles.contactItemLabel}>Kriya AI</span>
-                <a
-                  href={companyContacts.products.kriyaAI.emailHref}
-                  className={`${styles.colLink} ${styles.emailLink}`}
-                  aria-label="Email Kriya AI team"
-                  style={{ color: 'var(--success)' }}
-                >
-                  {companyContacts.products.kriyaAI.email}
-                </a>
-              </li>
             </ul>
           </div>
 

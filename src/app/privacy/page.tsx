@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <section>
             <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>2. Data Minimization & Usage</h2>
             <p style={{ color: 'var(--text-1)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)' }}>
-              Xylarc AI adheres to data minimization principles. We do not sell, lease, or monetize user data to third-party data brokers. Technical payloads submitted during product operations (e.g., CallMedex or Kriya AI) are processed strictly according to customer data agreements.
+              Xylarc AI adheres to data minimization principles. We do not sell, lease, or monetize user data to third-party data brokers. Technical payloads submitted during product operations (e.g., CallMedex) are processed strictly according to customer data agreements.
             </p>
           </section>
 
@@ -53,8 +53,7 @@ export default function PrivacyPage() {
             <div style={{ marginTop: 'var(--space-2)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--blue-1)' }}>
               <a href={companyContacts.company.phoneHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>{companyContacts.company.phone}</a> | {companyContacts.company.address} <br />
               <span style={{ color: 'var(--text-3)' }}>Product Inquiries:</span>{' '}
-              <a href={companyContacts.products.callmedex.emailHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>{companyContacts.products.callmedex.email}</a> &bull;{' '}
-              <a href={companyContacts.products.kriyaAI.emailHref} style={{ color: 'var(--cyan)', textDecoration: 'none' }}>{companyContacts.products.kriyaAI.email}</a>
+              <a href={companyContacts.products.callmedex.emailHref} style={{ color: 'var(--blue-1)', textDecoration: 'none' }}>{companyContacts.products.callmedex.email}</a>
             </div>
           </section>
         </GlassPanel>

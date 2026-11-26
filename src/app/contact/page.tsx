@@ -198,7 +198,6 @@ export default function ContactPage() {
                         <option value="Workflow Automation">Workflow Automation</option>
                         <option value="Autonomous AI Agents">Autonomous AI Agents</option>
                         <option value="CallMedex Healthcare Platform">CallMedex Platform</option>
-                        <option value="Kriya AI Hospital OS">Kriya AI Hospital OS</option>
                         <option value="Custom Integrations / RPA">Custom RPA & Tools</option>
                         <option value="Other Technical Project">Other Consultation</option>
                       </select>
@@ -308,21 +307,6 @@ export default function ContactPage() {
                   </a>
                   <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
                     Healthcare technology business & diagnostics workflows
-                  </p>
-                </div>
-
-                <div className={styles.productContactCard}>
-                  <div className={styles.infoLabel}>{companyContacts.products.kriyaAI.label}</div>
-                  <a
-                    href={companyContacts.products.kriyaAI.emailHref}
-                    className={styles.productEmailLink}
-                    style={{ color: 'var(--success)' }}
-                    aria-label="Email Kriya AI team"
-                  >
-                    <span>✉</span> {companyContacts.products.kriyaAI.email}
-                  </a>
-                  <p style={{ color: 'var(--text-2)', fontSize: 'var(--text-xs)', marginTop: '2px', lineHeight: '1.4' }}>
-                    Hospital WhatsApp automation SaaS & clinical safety
                   </p>
                 </div>
               </div>

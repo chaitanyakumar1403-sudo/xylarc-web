@@ -30,12 +30,10 @@ export async function POST(request: Request) {
     }
 
     // Intelligent product routing based on inquiry project type
-    let defaultRecipient: string = companyContacts.products.callmedex.email;
+    let defaultRecipient: string = companyContacts.company.email;
     if (projectType && typeof projectType === 'string') {
       const lower = projectType.toLowerCase();
-      if (lower.includes('kriya') || lower.includes('whatsapp')) {
-        defaultRecipient = companyContacts.products.kriyaAI.email;
-      } else if (lower.includes('callmedex') || lower.includes('health')) {
+      if (lower.includes('callmedex') || lower.includes('health')) {
         defaultRecipient = companyContacts.products.callmedex.email;
       }
     }

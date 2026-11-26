@@ -16,7 +16,7 @@ export const industries: Industry[] = [
   {
     id: 'healthcare',
     name: 'Healthcare',
-    description: 'Automated patient workflows, clinical communication, diagnostic orchestration, and healthcare data interoperability — demonstrated through CallMedex and Kriya AI.',
+    description: 'Automated patient workflows, clinical communication, diagnostic orchestration, and healthcare data interoperability — demonstrated through CallMedex.',
     capabilities: [
       'Patient communication automation',
       'Diagnostic workflow orchestration',

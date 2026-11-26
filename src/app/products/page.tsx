@@ -5,15 +5,15 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PrimaryButton, SecondaryButton } from '@/components/ui/Button';
 import { SceneWrapper } from '@/components/3d/SceneWrapper';
 import { EcosystemScene } from '@/components/3d/EcosystemScene';
-import { callMedexData, kriyaAiData, customSystems } from '@/content/products';
+import { callMedexData, customSystems } from '@/content/products';
 import { companyContacts } from '@/content/brand';
 import { generatePageMetadata } from '@/lib/metadata';
 import styles from './products.module.css';
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Technology Businesses & Systems | CallMedex & Kriya AI',
+  title: 'Technology Businesses & Systems | CallMedex',
   description:
-    'Explore technology businesses and intelligent SaaS platforms engineered by Xylarc AI, including CallMedex healthcare orchestration and Kriya AI WhatsApp hospital operating system.',
+    'Explore technology businesses and intelligent automation systems engineered by Xylarc AI, featuring CallMedex healthcare orchestration.',
   path: '/products',
 });
 
@@ -127,79 +127,6 @@ export default function ProductsPage() {
               >
                 <span>✉ Direct Channel:</span>
                 <strong>{companyContacts.products.callmedex.email}</strong>
-              </a>
-            </div>
-          </article>
-
-          {/* ── KRIYA AI: WhatsApp Hospital Operating Layer ── */}
-          <article className={styles.kriyaCard} aria-labelledby="kriya-title">
-            <div className={styles.flagshipBadgeRow}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="badge-tag" style={{ background: 'rgba(84, 213, 154, 0.2)', borderColor: 'rgba(84, 213, 154, 0.4)', color: 'var(--success)' }}>
-                  {kriyaAiData.entityType}
-                </span>
-                <span className="status-tag active">Hospital SaaS</span>
-              </div>
-              <div className={styles.endorsementPill}>
-                <span className={styles.endorsementDot} style={{ background: '#54d59a', boxShadow: '0 0 8px #54d59a' }} aria-hidden="true" />
-                {kriyaAiData.relationship}
-              </div>
-            </div>
-
-            <h3 id="kriya-title" className={styles.kriyaTitle}>
-              {kriyaAiData.name}
-            </h3>
-
-            <p className={styles.kriyaTagline}>
-              {kriyaAiData.tagline}
-            </p>
-
-            <p className={styles.flagshipDesc}>
-              {kriyaAiData.description}
-            </p>
-
-            {/* Architecture Metrics */}
-            <div className={styles.statsGrid} style={{ borderColor: 'rgba(84, 213, 154, 0.2)', background: 'rgba(4, 12, 10, 0.6)' }}>
-              {kriyaAiData.stats?.map((stat, i) => (
-                <div key={i} className={styles.statItem}>
-                  <span className={styles.statVal} style={{ color: '#54d59a' }}>{stat.value}</span>
-                  <span className={styles.statLabel}>{stat.label}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Pillars */}
-            <div className={styles.pillarsGrid}>
-              {kriyaAiData.verifiedCapabilities.slice(0, 4).map((cap, i) => (
-                <div key={i} className={styles.pillarCard}>
-                  <div className={styles.pillarTitle} style={{ color: '#54d59a' }}>✦ {cap.title}</div>
-                  <p className={styles.pillarDesc}>{cap.description}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* CTAs */}
-            <div className={styles.flagshipCtaRow} style={{ borderColor: 'rgba(84, 213, 154, 0.2)' }}>
-              <div className={styles.ctaButtons}>
-                <Link href={kriyaAiData.href}>
-                  <PrimaryButton style={{ background: 'var(--success)', borderColor: 'var(--success)' }}>
-                    Explore Kriya AI →
-                  </PrimaryButton>
-                </Link>
-                <Link href="/contact">
-                  <SecondaryButton>
-                    Book Demonstration
-                  </SecondaryButton>
-                </Link>
-              </div>
-
-              <a
-                href={companyContacts.products.kriyaAI.emailHref}
-                className={styles.directEmailLink}
-                aria-label="Email Kriya AI team"
-              >
-                <span>✉ Direct Channel:</span>
-                <strong style={{ color: '#54d59a' }}>{companyContacts.products.kriyaAI.email}</strong>
               </a>
             </div>
           </article>

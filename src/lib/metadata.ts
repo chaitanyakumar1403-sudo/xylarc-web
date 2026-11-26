@@ -66,12 +66,6 @@ export function generateOrganizationSchema() {
         contactType: 'sales',
         productSupported: 'CallMedex Healthcare Technology Platform',
       },
-      {
-        '@type': 'ContactPoint',
-        email: companyContacts.products.kriyaAI.email,
-        contactType: 'sales',
-        productSupported: 'Kriya AI Hospital Operating System',
-      },
     ],
     address: {
       '@type': 'PostalAddress',
@@ -88,16 +82,6 @@ export function generateOrganizationSchema() {
           applicationCategory: 'HealthApplication',
           description: 'Healthcare orchestration platform engineered by Xylarc AI connecting diagnostics, spatial dispatch, telemedicine, and pharmacy.',
           url: 'https://www.callmedex.com',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'SoftwareApplication',
-          name: 'Kriya AI',
-          applicationCategory: 'BusinessApplication',
-          description: 'WhatsApp hospital operating system SaaS engineered by Xylarc AI with deterministic clinical safety firewall.',
-          url: `${seo.siteUrl}/products/kriya-ai`,
         },
       },
     ],

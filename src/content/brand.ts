@@ -16,8 +16,6 @@ export const brand = {
   relationshipRules: {
     callmedexEndorsement: 'Engineered by Xylarc AI',
     callmedexEcosystem: 'An Xylarc AI healthcare technology business',
-    kriyaAiEndorsement: 'Engineered by Xylarc AI',
-    kriyaAiEcosystem: 'A Xylarc AI healthcare SaaS platform',
     ecosystemTagline: 'Part of the Xylarc AI technology ecosystem',
   },
 } as const;
@@ -45,16 +43,6 @@ export const companyContacts = {
       cta: 'Contact CallMedex',
       externalUrl: 'https://www.callmedex.com',
       externalLabel: 'Visit CallMedex.com',
-      relationship: 'Engineered by Xylarc AI',
-    },
-    kriyaAI: {
-      id: 'kriya-ai',
-      name: 'Kriya AI',
-      label: 'Kriya AI Inquiries',
-      email: 'kriyaai@xylarcai.com',
-      emailHref: 'mailto:kriyaai@xylarcai.com',
-      description: 'Hospital WhatsApp operating system demonstrations, zero-LLM safety reviews, and deployment inquiries.',
-      cta: 'Contact Kriya AI',
       relationship: 'Engineered by Xylarc AI',
     },
   },
@@ -88,12 +76,6 @@ export const navigation = [
         description: 'Major healthcare technology business engineered by Xylarc AI',
         badge: 'Healthcare Business',
       },
-      {
-        label: 'Kriya AI',
-        href: '/products/kriya-ai',
-        description: 'Hospital WhatsApp operating system SaaS platform',
-        badge: 'Hospital SaaS',
-      },
     ],
   },
   { label: 'Services', href: '/services' },
@@ -117,7 +99,6 @@ export const footerNav = {
   products: [
     { label: 'CallMedex (Healthcare Platform)', href: '/products/callmedex' },
     { label: 'CallMedex.com (Live Portal ↗)', href: 'https://www.callmedex.com', external: true },
-    { label: 'Kriya AI (Hospital OS)', href: '/products/kriya-ai' },
   ],
   legal: [
     { label: 'Privacy', href: '/privacy' },
@@ -131,7 +112,6 @@ export const cta = {
   secondary: { label: 'Explore Our Platforms', href: '/products' },
   callmedex: { label: 'Explore CallMedex', href: '/products/callmedex' },
   callmedexExternal: { label: 'Visit CallMedex.com ↗', href: 'https://www.callmedex.com' },
-  kriya: { label: 'Explore Kriya AI', href: '/products/kriya-ai' },
   consultation: { label: 'Book a Consultation', href: '/contact' },
   discuss: { label: 'Discuss Your Workflow', href: '/contact' },
 } as const;

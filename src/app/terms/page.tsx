@@ -34,14 +34,14 @@ export default function TermsPage() {
           <section>
             <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>2. Intellectual Property</h2>
             <p style={{ color: 'var(--text-1)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)' }}>
-              All proprietary logos, 3D visual assets, software architecture documentation, and platform code (including CallMedex and Kriya AI) remain the exclusive intellectual property of Xylarc AI.
+              All proprietary logos, 3D visual assets, software architecture documentation, and platform code (including CallMedex) remain the exclusive intellectual property of Xylarc AI.
             </p>
           </section>
 
           <section>
             <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--text-0)', marginBottom: 'var(--space-2)' }}>3. Professional Disclaimer</h2>
             <p style={{ color: 'var(--text-1)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)' }}>
-              Xylarc AI provides technology engineering, workflow automation, and SaaS orchestration software. We do not provide medical diagnosis, legal advice, or guaranteed financial outcomes. Clinical workflows built using CallMedex or Kriya AI are subject to institution-level healthcare oversight.
+              Xylarc AI provides technology engineering, workflow automation, and SaaS orchestration software. We do not provide medical diagnosis, legal advice, or guaranteed financial outcomes. Clinical workflows built using CallMedex are subject to institution-level healthcare oversight.
             </p>
           </section>
 

@@ -1,7 +1,7 @@
 /**
  * XYLARC AI — Product Truth & Entity Architecture
  * Source: CLAUDE.md §17-20, §50-54
- * Single source of truth for CallMedex, Kriya AI, and Custom Systems.
+ * Single source of truth for CallMedex and Custom Systems.
  */
 
 export interface ProductFeature {
@@ -18,7 +18,7 @@ export interface Product {
   headline: string;
   subheadline: string;
   description: string;
-  entityType: 'Healthcare Technology Business' | 'Hospital AI SaaS Platform' | 'Custom Engineering Systems';
+  entityType: 'Healthcare Technology Business' | 'Custom Engineering Systems';
   relationship: string;
   badge: string;
   href: string;
@@ -86,58 +86,6 @@ export const callmedex: Product = {
   ],
 };
 
-export const kriyaAI: Product = {
-  id: 'kriya-ai',
-  name: 'Kriya AI',
-  tagline: 'The AI Operating Layer for Hospitals.',
-  headline: 'An AI-Powered WhatsApp Hospital Operating System Engineered by Xylarc AI',
-  subheadline:
-    'Automating patient communication, appointment booking, payment gating, reminders, lab-report retrieval, and clinical workflows with a deterministic clinical safety architecture.',
-  description:
-    'Kriya AI is a specialized healthcare SaaS platform engineered by Xylarc AI. It transforms hospital patient communication into a structured, automated operating system running natively over WhatsApp with deterministic clinical safety controls.',
-  entityType: 'Hospital AI SaaS Platform',
-  relationship: 'Engineered by Xylarc AI',
-  badge: 'Hospital AI SaaS',
-  href: '/products/kriya-ai',
-  color: '#54d59a',
-  accentColor: '#00e5ff',
-  icon: 'whatsapp',
-  targetAudience:
-    'Hospitals, specialty clinics, and multi-branch healthcare organizations seeking automated patient engagement through WhatsApp with zero hallucination guarantees.',
-  stats: [
-    { value: 'Zero-LLM', label: 'Clinical Safety Firewall' },
-    { value: 'WhatsApp', label: 'Native Patient OS' },
-    { value: 'Non-Invasive', label: 'EMR Browser Integration' },
-    { value: 'Multi-Lingual', label: 'EN / HI / TE Support' },
-  ],
-  features: [
-    { title: 'WhatsApp Appointment Booking', description: 'Interactive appointment scheduling with doctor recommendation, slot selection, and confirmation through WhatsApp.', status: 'verified' },
-    { title: 'Zero-LLM Clinical Safety Firewall', description: 'Deterministic safety layer that validates all patient-facing outputs without LLM dependency, preventing hallucinated medical advice.', status: 'verified' },
-    { title: 'EMR Browser Automation', description: 'Non-invasive browser automation that integrates with legacy EMR systems without requiring EMR vendor cooperation or API access.', status: 'verified' },
-    { title: 'Payment & Deposit Gating', description: 'Razorpay-integrated payment collection with configurable deposit requirements before appointment confirmation.', status: 'verified' },
-    { title: 'Automated Reminders', description: 'Scheduled appointment reminders and follow-up messages through WhatsApp with configurable timing.', status: 'verified' },
-    { title: 'Doctor Leave & Slot Cancellation', description: 'Automated slot management when doctors mark leave, with patient notification and rescheduling.', status: 'verified' },
-    { title: 'Family Member Booking', description: 'Patients can book appointments for family members through their WhatsApp account.', status: 'verified' },
-    { title: 'Queue Token Generation', description: 'Digital queue token generation for walk-in and scheduled patients.', status: 'verified' },
-    { title: 'Lab Report Retrieval & AI Summaries', description: 'Automated lab report delivery through WhatsApp with AI-generated patient-friendly summaries.', status: 'verified' },
-    { title: 'Multilingual Support', description: 'Patient interaction in English, Hindi, and Telugu with language detection and switching.', status: 'verified' },
-    { title: 'Multi-Tenant Administration', description: 'Multi-branch hospital management with tenant-isolated data, configurations, and workflows.', status: 'verified' },
-    { title: 'DPDP Data Lifecycle Controls', description: 'Data retention, consent management, and privacy controls aligned with DPDP requirements.', status: 'verified' },
-    { title: 'Real-Time Admin Dashboard', description: 'Live operational dashboard for hospital administrators with appointment analytics and system health.', status: 'verified' },
-    { title: 'FHIR R4 Endpoints', description: 'FHIR R4-compatible API endpoints for healthcare data interoperability.', status: 'verified' },
-    { title: 'Voice Bot Integration', description: 'Voice-based patient interaction for appointment booking and inquiries.', status: 'planned' },
-    { title: 'Native Payment SDKs', description: 'Apple Pay and Google Pay integration for in-app payments.', status: 'planned' },
-  ],
-  differentiators: [
-    'Deterministic zero-LLM clinical safety firewall',
-    'WhatsApp-native hospital operations',
-    'Non-invasive EMR browser automation',
-    'Payment and deposit gating workflow',
-    'Multilingual Indian patient engagement',
-    'DPDP-oriented data lifecycle controls',
-  ],
-};
-
 export const customSystems = {
   id: 'custom-systems',
   name: 'Custom AI & Automation Systems',
@@ -167,16 +115,6 @@ export const callMedexData = {
   solution: 'CallMedex unifies all clinical workflow touchpoints into a real-time, PostGIS-enabled spatial dispatch and ABDM/FHIR-integrated orchestration platform.',
 };
 
-export const kriyaAiData = {
-  ...kriyaAI,
-  verifiedCapabilities: kriyaAI.features.filter((f) => f.status === 'verified'),
-  qualifiedCapabilities: kriyaAI.features.filter((f) => f.status !== 'verified').map((f) => ({
-    title: f.title,
-    description: f.description,
-    status: f.status === 'config-dependent' ? 'Configuration Dependent' : f.status === 'partial' ? 'Partial / Upcoming' : 'Planned',
-  })),
-};
-
-export const proprietaryBusinesses = [callMedexData, kriyaAiData];
-export const productsData = [callMedexData, kriyaAiData];
-export const products = [callmedex, kriyaAI];
+export const proprietaryBusinesses = [callMedexData];
+export const productsData = [callMedexData];
+export const products = [callmedex];

@@ -226,36 +226,6 @@
   color: var(--cyan);
 }
 
-/* ── Kriya AI SaaS Card ── */
-.kriyaCard {
-  border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(8, 22, 20, 0.75) 0%, rgba(5, 14, 12, 0.9) 100%);
-  border: 1px solid rgba(84, 213, 154, 0.3);
-  padding: var(--space-8);
-  margin-bottom: var(--space-16);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-  transition: border-color var(--duration-normal) var(--ease-out);
-}
-
-.kriyaCard:hover {
-  border-color: rgba(84, 213, 154, 0.5);
-}
-
-.kriyaTitle {
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  color: var(--text-0);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-2);
-}
-
-.kriyaTagline {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  color: var(--success);
-  margin-bottom: var(--space-4);
-}
-
 /* ── Custom Systems Engineering Panel ── */
 .customPanel {
   border-radius: var(--radius-xl);

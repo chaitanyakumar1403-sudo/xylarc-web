@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/products',
     '/products/callmedex',
-    '/products/kriya-ai',
     '/services',
     '/industries',
     '/technology',
